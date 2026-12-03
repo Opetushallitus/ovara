@@ -1,7 +1,12 @@
 models:
 
   - name: int_ensikertalainen
-    description: Tähän tauluun on yhdistetty sekä sure että supan tietoja
+    description: Tähän tauluun on yhdistetty sekä sure että supan tietoja. Yksi rivi henkilö-haku-paria kohden.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - henkilo_oid
+            - haku_oid
     columns:
       - name: henkilo_oid
         data_type: text

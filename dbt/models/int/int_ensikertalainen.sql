@@ -17,7 +17,8 @@ raw as (
         haku_oid,
         isensikertalainen,
         menettamisenperuste,
-        menettamisenpaivamaara
+        menettamisenpaivamaara,
+        null::timestamptz as lahde_aikaleima
     from {{ ref('int_sure_ensikertalainen') }} as a
     where
         exists (
@@ -27,18 +28,35 @@ raw as (
 
     union all
 
-    select distinct
+    -- Samalle henkilölle voi samassa haussa tulla useita (eriäviä) rivejä, jos hänellä on useampi hakemus.
+    select
         henkilo_oid,
         haku_oid,
         isensikertalainen,
         menettamisen_peruste,
-        menettamisen_paivamaara
+        menettamisen_paivamaara,
+        dw_metadata_source_timestamp_at as lahde_aikaleima
     from {{ ref('int_supa_ensikertalainen') }} as a
     where
         not exists (
             select 1 from haut
             where a.haku_oid = haut.haku_oid
         )
+),
+
+final as (
+    -- Yksi rivi henkilö-haku-paria kohden: valitaan tuorein tieto
+    select distinct on (henkilo_oid, haku_oid)
+        henkilo_oid,
+        haku_oid,
+        isensikertalainen,
+        menettamisenperuste,
+        menettamisenpaivamaara
+    from raw
+    order by
+        henkilo_oid,
+        haku_oid,
+        lahde_aikaleima desc nulls last
 )
 
-select * from raw
+select * from final
