@@ -16,11 +16,7 @@ with raw as (
     select * from {{ ref('dw_onr_henkilo') }}
     {% if is_incremental() %}
         where muokattu >= coalesce(
-            (select date_trunc(
-                'day',
-                max(muokattu),
-                'Europe/Helsinki'
-            ) from {{ this }}),
+            (select max(muokattu) - interval '2 days' from {{ this }}),
             date('1900-01-01')
             )
     {% endif %}

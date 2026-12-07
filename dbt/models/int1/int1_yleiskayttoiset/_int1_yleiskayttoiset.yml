@@ -1,6 +1,6 @@
 models:
   - name: int_onr_henkilo
-    Description: Sisältää ONR:n henkilötietoja valmiiksi käsiteltävässä muodossa
+    description: Sisältää ONR:n henkilötietoja valmiiksi käsiteltävässä muodossa
     columns:
       - name: henkilo_oid
         data_type: text
