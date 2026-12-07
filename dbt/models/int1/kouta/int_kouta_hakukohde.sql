@@ -30,7 +30,7 @@ final as (
         data -> 'enrichedData' -> 'paateltyAlkamiskausi' as paatelty_alkamiskausi,
         data -> 'enrichedData' -> 'paateltyAlkamisajankohta' as paatelty_alkamisajankohta,
         coalesce((data -> 'enrichedData' ->> 'kuuluuYosinPiiriin'::text)::bool, false) as yos,
-        coalesce((data -> 'enrichedData' ->> 'yhdenPaikanSaanto'::text)::bool, false) as yps,
+        coalesce((data -> 'enrichedData' -> 'yhdenPaikanSaanto' ->> 'voimassa'::text)::bool, false) as yps,
         {{ dbt_utils.star(
             from=ref('dw_kouta_hakukohde'),
             except=[
