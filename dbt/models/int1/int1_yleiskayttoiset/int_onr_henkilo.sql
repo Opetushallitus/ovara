@@ -9,16 +9,20 @@
         {'columns':['muokattu']},
         {'columns':['master_oid']}
     ],
-    post_hook = [
-        "{{ create_pk('henkilo_oid') }}"
-    ]
     )
 }}
 
 with raw as (
     select * from {{ ref('dw_onr_henkilo') }}
     {% if is_incremental() %}
-        where muokattu > coalesce((select max(muokattu) from {{ this }}), date('1900-01-01'))
+        where muokattu >= coalesce(
+            (select date_trunc(
+                'day',
+                max(muokattu),
+                'Europe/Helsinki'
+            ) from {{ this }}),
+            date('1900-01-01')
+            )
     {% endif %}
 
 ),
