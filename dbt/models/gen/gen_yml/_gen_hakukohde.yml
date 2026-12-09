@@ -144,4 +144,5 @@ models:
         data_type: int
       - name: paatelty_alkamisajankohta
         data_type: date
-
+      - name: paatelty_henkilokohtainen_suunnitelma
+        data_type: boolean
