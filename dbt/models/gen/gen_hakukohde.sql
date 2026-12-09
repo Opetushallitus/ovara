@@ -93,6 +93,7 @@ final as (
         hako.paatelty_alkamiskausi ->> 'kausiUri' as paatelty_alkamiskausi,
         (hako.paatelty_alkamiskausi ->> 'vuosi')::int as paatelty_alkamisvuosi,
         (hako.paatelty_alkamisajankohta ->> 'pvm')::date as paatelty_alkamisajankohta,
+        coalesce((hako.paatelty_alkamisajankohta ->> 'henkilokohtainenSuunnitelma')::boolean, false) as paatelty_henkilokohtainen_suunnitelma,
         case
             when length (hako.hakukohde_oid) = 35
             then 'kouta'
