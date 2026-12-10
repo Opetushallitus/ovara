@@ -1,6 +1,8 @@
 name: PR checks
 
 on:
+  push:
+    branches: ['MERGE**']
   pull_request:
     branches: [main]
   merge_group:
@@ -65,9 +67,7 @@ jobs:
           dbt seed --target test --select raw_taulut
           dbt run-operation create_raw_tables --target test
           dbt build --target test
-      - name: Lint dbt models (advisory)
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
+      - name: Lint dbt models
         timeout-minutes: 3
         run: sqlfluff lint models/
 
