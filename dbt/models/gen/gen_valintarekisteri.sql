@@ -140,4 +140,3 @@ where not exists (
     select 1 from passivoidut_hakemukset
     where final.hakemus_oid = passivoidut_hakemukset.hakemus_oid
 )
-

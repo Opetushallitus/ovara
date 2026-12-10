@@ -25,10 +25,11 @@ with jonosija as (
 uudet as (
     select josi.*
     from jonosija as josi
-    left join {{ this }} as vanh
-        on josi.valintatapajono_oid = vanh.valintatapajono_oid
-    where josi.muokattu > vanh.muokattu or vanh.muokattu is null
-
+    {% if is_incremental() %}
+        left join {{ this }} as vanh
+            on josi.valintatapajono_oid = vanh.valintatapajono_oid
+        where josi.muokattu > vanh.muokattu or vanh.muokattu is null
+    {% endif %}
 )
 
 select * from uudet

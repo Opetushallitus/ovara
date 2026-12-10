@@ -90,8 +90,8 @@ final as (
         yos1.koulutusasteet,
         yos1.yos,
         case
-            when length (hako.hakukohde_oid) = 35
-            then 'kouta'
+            when length(hako.hakukohde_oid) = 35
+                then 'kouta'
             else 'tarjonta'
         end as lahdejarjestelma
     from hakukohde as hako

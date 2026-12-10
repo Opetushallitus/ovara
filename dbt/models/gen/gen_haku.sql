@@ -64,8 +64,8 @@ final as (
         haku.hakuajat,
         hak2.jarjestetyt_hakutoiveet as hakutoiveiden_priorisointi,
         case
-            when length (haku.haku_oid) = 35
-            then 'kouta'
+            when length(haku.haku_oid) = 35
+                then 'kouta'
             else 'tarjonta'
         end as lahdejarjestelma
     from haku

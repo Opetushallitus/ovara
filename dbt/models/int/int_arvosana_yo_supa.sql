@@ -30,11 +30,12 @@ arvosana_rows as (
         (aineet_elem -> 'koodi' ->> 'arvo')::text as aine,
         aineet_elem -> 'arvosana' ->> 'arvo' as arvosana
     from opoi
-    cross join lateral (
-        select value as root_elem
-        from jsonb_array_elements(opoi.data -> 'yoOpiskeluoikeudet')
-        where value -> 'yoTutkinto' ->> 'supaTila' = 'VALMIS'
-    ) as yooo
+    cross join
+        lateral (
+            select value as root_elem
+            from jsonb_array_elements(opoi.data -> 'yoOpiskeluoikeudet')
+            where value -> 'yoTutkinto' ->> 'supaTila' = 'VALMIS'
+        ) as yooo
     cross join lateral jsonb_array_elements(root_elem -> 'yoTutkinto' -> 'aineet') as aineet_elem
 ),
 
@@ -47,7 +48,7 @@ paras_arvosana as (
             max(arvosana)
         ) as arvosana
     from arvosana_rows
-    cross join jarjestys j
+    cross join jarjestys as j
     group by
         henkilo_oid,
         aine,
@@ -55,11 +56,11 @@ paras_arvosana as (
 ),
 
 arvosanat as (
-	select
-	    henkilo_oid,
-	    jsonb_object_agg(aine, arvosana) as arvosanat
-	from paras_arvosana
-	group by henkilo_oid
+    select
+        henkilo_oid,
+        jsonb_object_agg(aine, arvosana) as arvosanat
+    from paras_arvosana
+    group by henkilo_oid
 ),
 
 arvosanat_master as (
