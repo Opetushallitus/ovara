@@ -10,7 +10,7 @@ alat as (
 ),
 
 eqf_nqf as (
-    select * from  {{ ref('int_eqf_nqf') }}
+    select * from {{ ref('int_eqf_nqf') }}
 ),
 
 final as (

@@ -54,8 +54,8 @@ final as (
         menettamisenpaivamaara
     from raw
     order by
-        henkilo_oid,
-        haku_oid,
+        henkilo_oid asc,
+        haku_oid asc,
         lahde_aikaleima desc nulls last
 )
 

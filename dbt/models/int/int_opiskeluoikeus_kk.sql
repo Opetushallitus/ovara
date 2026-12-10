@@ -35,7 +35,7 @@ with opiskeluoikeudet as (
     from {{ ref('int_supa_opiskeluoikeus') }}
     where
         jsonb_array_length(data -> 'kkOpiskeluoikeudet') > 0
-        {% if is_incremental() %}
+    {% if is_incremental() %}
             and dw_metadata_dw_stored_at > (select max(dw_metadata_dw_stored_at) from {{ this }})
         {% endif %}
 ),

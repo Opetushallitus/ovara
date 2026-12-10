@@ -53,7 +53,7 @@ final as (
     {% endif %}
     where
         suo2.resourceid is null
-        {% if is_incremental() %}
+    {% if is_incremental() %}
             and (
                 suo1.muokattu > suo3.muokattu
                 or suo3 is null
