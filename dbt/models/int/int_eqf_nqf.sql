@@ -25,11 +25,12 @@ relaatio as (
         alakoodiuri,
         ylakoodiuri
     from {{ ref('int_koodisto_relaatio') }}
-    where ylakoodiuri like 'koulutus%'
-    and (
-        alakoodiuri like 'eqf%'
-        or alakoodiuri like 'nqf%'
-    )
+    where
+        ylakoodiuri like 'koulutus%'
+        and (
+            alakoodiuri like 'eqf%'
+            or alakoodiuri like 'nqf%'
+        )
 ),
 
 koulutus as (
@@ -48,26 +49,26 @@ eqf as (
         r.ylakoodiuri as koulutus_koodi,
         e.koodiarvo as eqf
     from relaatio as r
-    join eqf_source as e
-      on e.koodiuri = r.alakoodiuri
-  ),
+    inner join eqf_source as e
+        on r.alakoodiuri = e.koodiuri
+),
 
 nqf as (
     select
         r.ylakoodiuri as koulutus_koodi,
         n.koodiarvo as nqf
     from relaatio as r
-    join nqf_source as n
-      on n.koodiuri = r.alakoodiuri
+    inner join nqf_source as n
+        on r.alakoodiuri = n.koodiuri
 ),
 
 eqf_nqf as (
     select
-        koulutus_koodi,
-        eqf,
-        nqf
+        coalesce(eqf.koulutus_koodi, nqf.koulutus_koodi) as koulutus_koodi,
+        eqf.eqf,
+        nqf.nqf
     from eqf
-    full join nqf using (koulutus_koodi)
+    full outer join nqf on eqf.koulutus_koodi = nqf.koulutus_koodi
 ),
 
 final as (

@@ -57,8 +57,8 @@ final as (
         osaamistavoitteet ->> 'sv' as osaamistavoite_sv,
         osaamistavoitteet ->> 'en' as osaamistavoite_en,
         case
-            when length (koulutus_oid) = 35
-            then 'kouta'
+            when length(koulutus_oid) = 35
+                then 'kouta'
             else 'tarjonta'
         end as lahdejarjestelma
     from koulutus

@@ -135,7 +135,7 @@ final as (
         poko.pohjakoulutus_nimi ->> 'en' as pohjakoulutus_nimi_en,
         case
             when length(hake.hakemus_oid) = 35
-            then 'ataru'
+                then 'ataru'
             else 'haku_appp'
         end as lahdejarjestelma,
         hake.dw_metadata_dw_stored_at

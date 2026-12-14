@@ -8,9 +8,9 @@
 }}
 
 with lisatiedot as (
-	select
-		toteutus_oid,
-		jsonb_array_elements(lisatiedot) as lisatieto
+    select
+        toteutus_oid,
+        jsonb_array_elements(lisatiedot) as lisatieto
     from {{ ref('int_kouta_toteutus') }}
     where lisatiedot != '[]'::jsonb
 ),
@@ -34,7 +34,7 @@ final as (
         kood.koodinimi ->> 'sv' as lisatieto_nimi_sv,
         kood.koodinimi ->> 'en' as lisatieto_nimi_en
     from lisatiedot as liti
-    join koodisto kood on liti.lisatieto ->> 'otsikkoKoodiUri' = kood.versioitu_koodiuri
+    inner join koodisto as kood on liti.lisatieto ->> 'otsikkoKoodiUri' = kood.versioitu_koodiuri
 )
 
 select * from final
