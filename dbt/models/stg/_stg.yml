@@ -364,6 +364,8 @@ models:
         data_type: text
       - name: ehdollisestihyvaksyttavissa
         data_type: boolean
+      - name: ehdollisenhyvaksymisenehtokoodi
+        data_type: text
       - name: ehdollisenhyvaksymisenehtofi
         data_type: text
       - name: ehdollisenhyvaksymisenehtosv

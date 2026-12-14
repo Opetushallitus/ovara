@@ -1017,6 +1017,8 @@ models:
         data_type: text
       - name: ehdollisesti_hyvaksyttavissa
         data_type: boolean
+      - name: ehdollisen_hyvaksymisen_ehto_koodi
+        data_type: text
       - name: ehdollisen_hyvaksymisen_ehto_fi
         data_type: text
       - name: ehdollisen_hyvaksymisen_ehto_sv
