@@ -3,7 +3,6 @@
         materialized = 'incremental',
         unique_key = ['valinnantulos_id'],
         incremental_strategy = 'merge',
-        on_schema_change = 'append_new_columns',
         indexes = [
             {'columns':['valinnantulos_id','valintatiedon_pvm']},
         ],

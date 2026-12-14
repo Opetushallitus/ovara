@@ -3,7 +3,6 @@
     materialized = 'incremental',
     unique_key = 'hakemus_oid',
     incremental_strategy = 'delete+insert',
-    on_schema_change = 'append_new_columns',
     indexes = [
         {'columns':['haku_oid']},
         {'columns':['henkilo_oid']}
