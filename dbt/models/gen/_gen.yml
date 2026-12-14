@@ -91,6 +91,13 @@ models:
         data_type: jsonb
       - name: pohjakoulutus_kk_valmistumisvuosi
         data_type: jsonb
+      - name: pohjakoulutus_kk_lomake
+        data_type: jsonb
+        description: >
+          Korkeakoulun pohjakoulutukset kuten Atarun Surelle antamassa kkPohjakoulutusLomakkeessa: uuden
+          moduulin (higher-completed-base-education) vastaukset ja vanhan moduulin vastattujen kysymysten
+          koodit (pohjakoulutus_kk, pohjakoulutus_avoin, pohjakoulutus_ulk, pohjakoulutus_muu) ilman toistoja.
+          Tyhjä lista on null.
       - name: isensikertalainen
         data_type: boolean
       - name: ensikertalaisuuden_menettämisperuste
