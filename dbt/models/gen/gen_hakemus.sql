@@ -73,13 +73,14 @@ hakemus as (
                     select
                         uusi.koodi,
                         uusi.jarj
-                    from jsonb_array_elements_text(
-                        case
-                            when jsonb_typeof(ataru.tiedot -> 'higher-completed-base-education') = 'array'
-                                then ataru.tiedot -> 'higher-completed-base-education'
-                            else '[]'::jsonb
-                        end
-                    ) with ordinality as uusi (koodi, jarj)
+                    from
+                        jsonb_array_elements_text(
+                            case
+                                when jsonb_typeof(ataru.tiedot -> 'higher-completed-base-education') = 'array'
+                                    then ataru.tiedot -> 'higher-completed-base-education'
+                                else '[]'::jsonb
+                            end
+                        ) with ordinality as uusi (koodi, jarj)
                     union all
                     select
                         vanha.koodi,
@@ -93,7 +94,8 @@ hakemus as (
                     ) as vanha (jarj, koodi, kentta)
                     -- Atarun tapaan vain sisäkkäinen vastaus. Tarkistus tarvitaan, koska jsonb-skalaarista
                     -- ->> 0 palauttaa skalaarin itsensä.
-                    where jsonb_typeof(ataru.tiedot -> vanha.kentta -> 0) = 'array'
+                    where
+                        jsonb_typeof(ataru.tiedot -> vanha.kentta -> 0) = 'array'
                         and coalesce(btrim(ataru.tiedot -> vanha.kentta -> 0 ->> 0), '') <> ''
                 ) as kaikki
                 order by kaikki.koodi, kaikki.jarj
@@ -122,7 +124,7 @@ kansalaisuus as (
     from hakemus as hake
     cross join lateral jsonb_array_elements(hake.kansalaisuus) as kansalaisuudet
     cross join lateral jsonb_array_elements(kansalaisuudet) as kansalaisuus_puhd
-    group by 1
+    group by hakemus_oid
 
 ),
 
