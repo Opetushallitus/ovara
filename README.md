@@ -31,6 +31,18 @@ dbt:n configurointi käyttää paikallisia muuttujia, seuraavat pitää määrit
 
 Tietokantaan pääsee bastionin kautta, kantojen endpointit näkyvät AWS:ssä
 
+### SQLFluff
+
+SQLFluff tarkistaa dbt-mallien SQL-syntaksin ja formatoinnin.
+
+```sh
+cd dbt
+sqlfluff lint models/
+```
+
+Korjaa löydökset ajamalla `sqlfluff fix models/`
+
+
 ## GitHub
 Githubissa on asennusskripteja, ja myös mahdollisuus käynnistää ajot tarvittaessa käsin. 
 

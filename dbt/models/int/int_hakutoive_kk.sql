@@ -29,7 +29,7 @@ hakemus as (
             select 1 from haku
             where hake.haku_oid = haku.haku_oid
         )
-        {% if is_incremental() %}
+    {% if is_incremental() %}
             and dw_metadata_dw_stored_at >= coalesce(
                 (select max(dw_metadata_dw_stored_at) from {{ this }}),
                 '1900-01-01'::timestamptz
