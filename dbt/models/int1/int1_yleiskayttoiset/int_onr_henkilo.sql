@@ -18,7 +18,7 @@ with raw as (
         where muokattu >= coalesce(
             (select max(muokattu) - interval '2 days' from {{ this }}),
             date('1900-01-01')
-            )
+        )
     {% endif %}
 
 ),

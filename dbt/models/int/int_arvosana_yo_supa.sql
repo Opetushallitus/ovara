@@ -50,7 +50,7 @@ paras_arvosana as (
         ) as arvosana
     from arvosana_rows as rivi
     inner join onr on rivi.henkilo_oid = onr.henkilo_oid
-    cross join jarjestys j
+    cross join jarjestys as j
     group by
         onr.master_oid,
         rivi.aine,

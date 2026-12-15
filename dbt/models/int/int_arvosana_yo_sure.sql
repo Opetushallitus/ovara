@@ -45,7 +45,7 @@ paras_arvosana as (
     from suoritus as suor
     inner join arvosana as rivi on suor.resourceid = rivi.suoritus
     inner join onr on suor.henkilo_oid = onr.henkilo_oid
-    cross join jarjestys j
+    cross join jarjestys as j
     group by
         onr.master_oid,
         rivi.yo_aine,
