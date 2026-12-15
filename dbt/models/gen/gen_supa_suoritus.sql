@@ -15,7 +15,7 @@ yo as (
 ),
 
 perus as (
-    select * from  {{ ref('int_supa_suoritus_perus') }}
+    select * from {{ ref('int_supa_suoritus_perus') }}
 ),
 
 final as (
