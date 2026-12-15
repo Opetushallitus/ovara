@@ -19,7 +19,7 @@ with source as (
         where data ->> 'updated' > (
             select
                 coalesce(
-                    to_char(max(muokattu) - interval '7 days', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+                    to_char(max(muokattu) - interval '2 days', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
                     '1899-12-31T00:00:00Z'
                 )
             from {{ source('yleiskayttoiset', 'dw_onr_henkilo') }}

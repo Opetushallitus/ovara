@@ -3,13 +3,6 @@
     materialized = 'incremental',
     incremental_strategy = 'merge',
     unique_key = 'henkilo_oid',
-    merge_exclude_columns = [
-            'dw_metadata_dbt_copied_at',
-            'dw_metadata_file_row_number',
-            'dw_metadata_filename',
-            'dw_metadata_source_timestamp_at',
-            'dw_metadata_dw_stored_at'
-            ],
     indexes = [
         {'columns': ['henkilo_oid']},
         {'columns': ['muokattu']}

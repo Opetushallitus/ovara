@@ -19,12 +19,7 @@
     )
 }}
 
-with max_timestamp as (
-    select max(dw_metadata_dbt_copied_at) as max_copied_at
-    from {{ this }}
-),
-
-raw as not materialized (
+with raw as not materialized (
     select * from (
         select
             *,
@@ -33,7 +28,6 @@ raw as not materialized (
                 order by versio_id desc, muokattu desc
             ) as rn
         from {{ ref('dw_ataru_hakemus') }}
-        cross join max_timestamp
         {% if is_incremental() %}
             where dw_metadata_dbt_copied_at > (select max(t.dw_metadata_dbt_copied_at) from {{ this }} as t)
         {% endif %}
@@ -59,7 +53,7 @@ final as (
         end as poistettu,
         case
             when jsonb_typeof(kasittelymerkinnat) = 'array'
-            then kasittelymerkinnat
+                then kasittelymerkinnat
             else '[]'::jsonb
         end as kasittelymerkinnat,
         hakemusmaksut ->> 'state' as hakemusmaksun_tila,
