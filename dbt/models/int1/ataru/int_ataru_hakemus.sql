@@ -19,15 +19,7 @@
     )
 }}
 
-with
-{% if is_incremental() %}
-    max_timestamp as (
-        select max(dw_metadata_dbt_copied_at) as max_copied_at
-        from {{ this }}
-    ),
-{% endif %}
-
-raw as not materialized (
+with raw as not materialized (
     select * from (
         select
             *,
@@ -37,7 +29,6 @@ raw as not materialized (
             ) as rn
         from {{ ref('dw_ataru_hakemus') }}
         {% if is_incremental() %}
-            cross join max_timestamp
             where dw_metadata_dbt_copied_at > (select max(t.dw_metadata_dbt_copied_at) from {{ this }} as t)
         {% endif %}
     )
