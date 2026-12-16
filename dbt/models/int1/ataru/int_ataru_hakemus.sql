@@ -19,15 +19,7 @@
     )
 }}
 
-with
-{% if is_incremental() %}
-    max_timestamp as (
-        select max(dw_metadata_dbt_copied_at) as max_copied_at
-        from {{ this }}
-    ),
-{% endif %}
-
-raw as not materialized (
+with raw as not materialized (
     select * from (
         select
             *,
