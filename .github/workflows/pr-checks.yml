@@ -69,6 +69,9 @@ jobs:
           dbt build --target test
       - name: Lint dbt models
         timeout-minutes: 3
+        env:
+          # Render incremental branches against the tables created by the build step.
+          POSTGRES_SCHEMA_TEST: pr_qa_full
         run: sqlfluff lint models/
 
   cdk:
