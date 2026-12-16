@@ -25,6 +25,7 @@ final as (
         hyvaksytty_harkinnanvaraisesti,
         jonosija,
         varasijan_numero,
+        tasasija_jonosija,
         onko_muuttunut_viime_sijoittelussa,
         prioriteetti,
         pisteet,
