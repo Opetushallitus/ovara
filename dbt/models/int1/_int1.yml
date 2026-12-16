@@ -365,6 +365,8 @@ models:
         data_type: text
       - name: ehdollisesti_hyvaksyttavissa
         data_type: boolean
+      - name: ehdollisen_hyvaksymisen_ehto_koodi
+        data_type: text
       - name: ehdollisen_hyvaksymisen_ehto
         data_type: jsonb
       - name: valinnantilan_kuvauksen_teksti

@@ -62,6 +62,7 @@ final as (
         henkilo_oid,
         valinnantila as valinnan_tila,
         ehdollisestihyvaksyttavissa as ehdollisesti_hyvaksyttavissa,
+        ehdollisenhyvaksymisenehtokoodi as ehdollisen_hyvaksymisen_ehto_koodi,
         jsonb_build_object(
             'en', ehdollisenhyvaksymisenehtoen,
             'sv', ehdollisenhyvaksymisenehtosv,
