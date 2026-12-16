@@ -29,6 +29,7 @@ raw as (
         data."hyvaksyPeruuntunut" as hyvaksyPeruuntunut,
         data."valinnantilanViimeisinMuutos" as valinnantilanViimeisinMuutos,
         data.muokattu,
+        data."deletedAt" as poistettu_aikaleima,
         {{ metadata_columns() }}  --noqa: LXR,PRS, LT02
     from source
     cross join lateral json_to_record(data) as data (
@@ -48,7 +49,8 @@ raw as (
         "hyvaksyttyVarasijalta" text,
         "hyvaksyPeruuntunut" boolean,
         "valinnantilanViimeisinMuutos" timestamptz,
-        "muokattu" timestamptz
+        "muokattu" timestamptz,
+        "deletedAt" timestamptz
     )
 ),
 

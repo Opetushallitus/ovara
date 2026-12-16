@@ -25,11 +25,13 @@ vars:
 
 models:
   ovara:
+    # Inkrementaalisiin tauluihin lisätään uudet sarakkeet kaikissa kerroksissa. Vanhat rivit saavat arvon
+    # vasta --full-refresh-ajossa; dw-malleja ei voi ajaa täytenä, mutta niiden jälkeisiä malleja voi.
+    +on_schema_change: append_new_columns
     stg:
       +schema: stg
       +materialized: incremental
       +incremental_strategy: 'append'
-      +on_schema_change: append_new_columns
       +indexes:
         - columns: ['dw_metadata_dbt_copied_at']
         - columns: ['dw_metadata_stg_stored_at']
@@ -58,7 +60,6 @@ models:
       +post-hook:
         - "{{ dw_end() }}"
       +tags: dw
-      +on_schema_change: append_new_columns
       ataru:
         +tags: ataru
       kouta:
@@ -71,7 +72,6 @@ models:
       +materialized: table
       +docs:
         node_color: "#20586a"
-      +on_schema_change: append_new_columns
 
     int1:
       +schema: int1
