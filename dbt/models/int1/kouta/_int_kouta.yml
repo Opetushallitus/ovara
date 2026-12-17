@@ -567,6 +567,8 @@ models:
     columns:
       - name: hakukohde_oid
         data_type: text
+        data_tests:
+          - dbt_constraints.primary_key
       - name: toteutus_oid
         data_type: text
       - name: haku_oid

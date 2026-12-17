@@ -21,12 +21,16 @@ final as (
         jarjestyspaikkaoid as jarjestyspaikka_oid,
         externalid as ulkoinen_tunniste,
         jsonb_build_object(
-            'en', coalesce(nimi_en, nimi_fi, nimi_sv),
+            'fi', coalesce(nimi_fi, nimi_sv, nimi_en),
             'sv', coalesce(nimi_sv, nimi_fi, nimi_en),
-            'fi', coalesce(nimi_fi, nimi_sv, nimi_en)
+            'en', coalesce(nimi_en, nimi_fi, nimi_sv)
         ) as hakukohde_nimi,
         organisaatiooid as organisaatio_oid,
         valintaperusteid as valintaperuste_id,
+        data -> 'enrichedData' -> 'paateltyAlkamiskausi' as paatelty_alkamiskausi,
+        data -> 'enrichedData' -> 'paateltyAlkamisajankohta' as paatelty_alkamisajankohta,
+        coalesce((data -> 'enrichedData' ->> 'kuuluuYosinPiiriin'::text)::bool, false) as yos,
+        coalesce((data -> 'enrichedData' -> 'yhdenPaikanSaanto' ->> 'voimassa'::text)::bool, false) as yps,
         {{ dbt_utils.star(
             from=ref('dw_kouta_hakukohde'),
             except=[
