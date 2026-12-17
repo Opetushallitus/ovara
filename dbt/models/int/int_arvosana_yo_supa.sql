@@ -39,36 +39,30 @@ arvosana_rows as (
     cross join lateral jsonb_array_elements(root_elem -> 'yoTutkinto' -> 'aineet') as aineet_elem
 ),
 
+-- Valitse aineen paras arvosana master-henkilön ja kaikkien aliasten arvosanoista.
 paras_arvosana as (
     select
-        henkilo_oid,
-        aine,
+        onr.master_oid,
+        rivi.aine,
         coalesce(
-            j.a[min(array_position(j.a, arvosana))],
-            max(arvosana)
+            j.a[min(array_position(j.a, rivi.arvosana))],
+            max(rivi.arvosana)
         ) as arvosana
-    from arvosana_rows
+    from arvosana_rows as rivi
+    inner join onr on rivi.henkilo_oid = onr.henkilo_oid
     cross join jarjestys as j
     group by
-        henkilo_oid,
-        aine,
+        onr.master_oid,
+        rivi.aine,
         j.a
-),
-
-arvosanat as (
-    select
-        henkilo_oid,
-        jsonb_object_agg(aine, arvosana) as arvosanat
-    from paras_arvosana
-    group by henkilo_oid
 ),
 
 arvosanat_master as (
     select
-        onr1.master_oid,
-        arsa.arvosanat
-    from arvosanat as arsa
-    inner join onr as onr1 on arsa.henkilo_oid = onr1.henkilo_oid
+        master_oid,
+        jsonb_object_agg(aine, arvosana) as arvosanat
+    from paras_arvosana
+    group by master_oid
 ),
 
 final as (
@@ -76,11 +70,7 @@ final as (
         onr1.henkilo_oid,
         arma.arvosanat
     from arvosanat_master as arma
-    inner join lateral (
-        select onr.henkilo_oid
-        from onr
-        where onr.master_oid = arma.master_oid
-    ) as onr1 on true
+    inner join onr as onr1 on arma.master_oid = onr1.master_oid
 )
 
 select * from final
