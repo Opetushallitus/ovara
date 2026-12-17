@@ -172,7 +172,6 @@ models:
         description: Hakukohderyhmän nimet
         data_type: jsonb
 
-
   - name: int_valintalaskenta_valintakoe_osallistuminen
     columns:
       - name: hakemusoid
@@ -235,12 +234,8 @@ models:
   - name: int_valintalaskenta_pistetieto
     columns:
       - name: valintakoe_hakemus_id
-#        data_tests:
-#        - dbt_constraints.primary_key
-#   Tämä testi on todella hidas, ~12 min tuotannossa, joten se on kommentoitu pois.
-#   Taulussa on jo primary Key olemassa, joten tämä testaus on oikeasti mukana.
-#   Jos jostain syystä ajetaan full-refresh, niin pitää käsin laittaa pk tauluun.
-#   MR /9.6.25
+        data_tests:
+        - dbt_constraints.primary_key
         data_type: text
       - name: hakemus_oid
         data_type: text
@@ -274,7 +269,6 @@ models:
         data_type: timestamp with time zone
       - name: dw_metadata_dw_stored_at
         data_type: timestamp with time zone
-
 
   - name: int_valintarekisteri_hyvaksyttyjulkaistuhakutoive
     columns:
@@ -332,6 +326,8 @@ models:
         data_type: timestamp with time zone
       - name: jonosija_id
         data_type: text
+      - name: tasasija_jonosija
+        data_type: integer
 
   - name: int_valintarekisteri_valinnantulos
     columns:
@@ -392,5 +388,3 @@ models:
       - name: hakutoivenumero
         description: Hakukohteen järjestysnumero hakemuksessa. Arvo -1 tarkoittaa että haussa ei ole käytössä hakutoiveiden priorisointia
         data_type: bigint
-
-

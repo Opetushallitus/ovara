@@ -1050,6 +1050,8 @@ models:
         data_type: integer
       - name: varasijan_numero
         data_type: integer
+      - name: tasasija_jonosija
+        data_type: integer
       - name: onko_muuttunut_viime_sijoittelussa
         data_type: boolean
       - name: prioriteetti
