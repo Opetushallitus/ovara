@@ -5,7 +5,8 @@
     unique_key = 'henkilo_oid',
     indexes = [
         {'columns': ['henkilo_oid']},
-        {'columns': ['dw_metadata_stg_stored_at']}
+        {'columns': ['dw_metadata_stg_stored_at']},
+        {'columns': ['dw_metadata_dw_stored_at']}
     ],
     pre_hook = [
         "set default_toast_compression = 'lz4'",

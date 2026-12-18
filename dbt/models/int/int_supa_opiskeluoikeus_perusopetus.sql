@@ -41,6 +41,7 @@ final as (
         suor.suoritus -> 'oppilaitos' as suoritus_oppilaitos,
         suor.suoritus ->> 'luokka' as suoritus_luokka,
         suor.suoritus -> 'koskiTila' as suoritus_koski_tila,
+        suor.suoritus ->> 'supaTila' as suoritus_supa_tila,
         suor.suoritus -> 'suoritusKieli' ->> 'arvo' as suoritus_kieli,
         suor.suoritus -> 'koulusivistyskieli' as suoritus_koulusivistys_kieli,
         suor.suoritus ->> 'yksilollistaminen' as suoritus_yksilollistaminen,
