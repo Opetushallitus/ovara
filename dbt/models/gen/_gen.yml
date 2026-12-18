@@ -1290,6 +1290,8 @@ models:
         data_type: text
       - name: suoritus_koski_tila
         data_type: jsonb
+      - name: suoritus_supa_tila
+        data_type: jsonb
       - name: suoritus_kieli
         data_type: text
       - name: suoritus_koulusivistys_kieli
