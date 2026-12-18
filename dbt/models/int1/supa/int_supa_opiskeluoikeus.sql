@@ -5,11 +5,12 @@
     unique_key = 'henkilo_oid',
     indexes = [
         {'columns': ['henkilo_oid']},
-        {'columns': ['dw_metadata_stg_stored_at']}
+        {'columns': ['dw_metadata_stg_stored_at']},
+        {'columns': ['dw_metadata_dw_stored_at']}
     ],
     pre_hook = [
-        "set default_toast_compression = 'lz4'",
-        "SET LOCAL enable_mergejoin = off;"
+        "set local default_toast_compression = 'lz4'",
+        "set local enable_mergejoin = off;"
         ],
     post_hook = [
         "{{ create_pk('henkilo_oid') }}",
