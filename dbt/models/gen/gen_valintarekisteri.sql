@@ -26,6 +26,7 @@ with valinnantulos as not materialized (
         hyvaksyperuuntunut,
         valintatiedon_pvm
     from {{ ref('int_valintarekisteri_valinnantulos') }}
+    where poistettu_aikaleima is null
 ),
 
 jonosija as not materialized (

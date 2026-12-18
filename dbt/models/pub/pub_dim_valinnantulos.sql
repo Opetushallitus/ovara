@@ -15,8 +15,9 @@
 
 with raw as (
     select
-        {{ dbt_utils.star(from=ref(table),except=['valinnantulos_id']) }}
+        {{ dbt_utils.star(from=ref(table),except=['valinnantulos_id','poistettu_aikaleima']) }}
     from {{ ref(table) }}
+    where poistettu_aikaleima is null
 )
 
 select * from raw

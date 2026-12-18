@@ -75,7 +75,10 @@ final as (
         ) as valinnantilan_kuvauksen_teksti,
         julkaistavissa,
         hyvaksyperuuntunut,
-        muokattu::date as valintatiedon_pvm
+        muokattu::date as valintatiedon_pvm,
+        -- VTS:n poistama tulos jää tauluun merkittynä, koska inkrementaalinen merge ei poista rivejä.
+        -- Uudelleen lisätty tulos on uudempi versio ja tyhjentää merkinnän. Käyttäjät suodattavat merkityt pois.
+        poistettu_aikaleima
     from int
 )
 

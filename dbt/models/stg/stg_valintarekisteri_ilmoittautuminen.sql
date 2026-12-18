@@ -18,6 +18,7 @@ raw as (
         data ->> 'selite' as selite,
         data ->> 'tila' as tila,
         (data ->> 'timestamp')::timestamptz as muokattu,
+        (data ->> 'deletedAt')::timestamptz as poistettu_aikaleima,
         {{ metadata_columns() }}
     from source
 ),

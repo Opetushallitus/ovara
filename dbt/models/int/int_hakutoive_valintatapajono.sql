@@ -10,6 +10,7 @@
 
 with valinnantulos as not materialized (
     select * from {{ ref('int_valintarekisteri_valinnantulos') }}
+    where poistettu_aikaleima is null
 ),
 
 jonosija as not materialized (
