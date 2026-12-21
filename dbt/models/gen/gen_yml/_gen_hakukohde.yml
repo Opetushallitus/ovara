@@ -1,0 +1,148 @@
+models:
+  - name: gen_hakukohde
+    columns:
+      - name: hakukohde_oid
+        data_type: text
+        data_tests:
+          - dbt_constraints.primary_key
+      - name: toteutus_oid
+        data_type: text
+      - name: haku_oid
+        data_type: text
+      - name: jarjestyspaikka_oid
+        data_type: text
+      - name: oppilaitos_oid
+        data_type: text
+      - name: ulkoinen_tunniste
+        data_type: text
+      - name: hakukohde_nimi_fi
+        data_type: text
+      - name: hakukohde_nimi_sv
+        data_type: text
+      - name: hakukohde_nimi_en
+        data_type: text
+      - name: organisaatio_oid
+        data_type: text
+      - name: valintaperuste_id
+        data_type: uuid
+      - name: tila
+        data_type: text
+      - name: esikatselu
+        data_type: boolean
+      - name: hakukohde_koodiuri
+        data_type: text
+      - name: hakulomake_tyyppi
+        data_type: text
+      - name: hakulomake_ataru_id
+        data_type: text
+      - name: hakulomake_kuvaus_fi
+        data_type: text
+      - name: hakulomake_kuvaus_sv
+        data_type: text
+      - name: hakulomake_kuvaus_en
+        data_type: text
+      - name: hakulomake_linkki_fi
+        data_type: text
+      - name: hakulomake_linkki_sv
+        data_type: text
+      - name: hakulomake_linkki_en
+        data_type: text
+      - name: kaytetaan_haun_hakulomaketta
+        data_type: boolean
+      - name: pohjakoulutusvaatimus_koodiurit
+        data_type: jsonb
+      - name: pohjakoulutusvaatimus_tarkenne_fi
+        data_type: text
+      - name: pohjakoulutusvaatimus_tarkenne_sv
+        data_type: text
+      - name: pohjakoulutusvaatimus_tarkenne_en
+        data_type: text
+      - name: muu_pohjakoulutusvaatimus
+        data_type: jsonb
+      - name: toinen_aste_onko_kaksoistutkinto
+        data_type: boolean
+      - name: kaytetaan_haun_aikataulua
+        data_type: boolean
+      - name: liitteet_onko_sama_toimitusaika
+        data_type: boolean
+      - name: liitteet_onko_sama_toimitusosoite
+        data_type: boolean
+      - name: liitteiden_toimitusaika
+        data_type: timestamp with time zone
+      - name: liitteiden_toimitustapa
+        data_type: text
+      - name: liitteiden_toimitusosoite
+        data_type: jsonb
+      - name: liitteet
+        data_type: jsonb
+      - name: valintakokeet
+        data_type: jsonb
+      - name: hakuajat
+        data_type: jsonb
+      - name: valintakokeiden_yleiskuvaus_fi
+        data_type: text
+      - name: valintakokeiden_yleiskuvaus_sv
+        data_type: text
+      - name: valintakokeiden_yleiskuvaus_en
+        data_type: text
+      - name: valintaperusteen_valintakokeiden_lisatilaisuudet
+        data_type: jsonb
+      - name: kynnysehto_fi
+        data_type: text
+      - name: kynnysehto_sv
+        data_type: text
+      - name: kynnysehto_en
+        data_type: text
+      - name: kaytetaan_haun_alkamiskautta
+        data_type: boolean
+      - name: koulutuksen_alkamispaivamaara
+        data_type: timestamp with time zone
+      - name: koulutuksen_alkamisvuosi
+        data_type: integer
+      - name: koulutuksen_alkamiskausiuri
+        data_type: text
+      - name: aloituspaikat
+        data_type: integer
+      - name: aloituspaikat_ensikertalaisille
+        data_type: integer
+      - name: aloituspaikat_kuvaus_fi
+        data_type: text
+      - name: aloituspaikat_kuvaus_sv
+        data_type: text
+      - name: aloituspaikat_kuvaus_en
+        data_type: text
+      - name: hakukohteen_linja
+        data_type: jsonb
+      - name: painotetut_arvosanat
+        data_type: jsonb
+      - name: uuden_opiskelijan_url_fi
+        data_type: text
+      - name: uuden_opiskelijan_url_sv
+        data_type: text
+      - name: uuden_opiskelijan_url_en
+        data_type: text
+      - name: jarjestaa_urheilijan_ammkoulutusta
+        data_type: boolean
+      - name: kielivalinta
+        data_type: jsonb
+      - name: alin_hyvaksytty_keskiarvo
+        data_type: jsonb
+      - name: koulutusasteet
+        data_type: jsonb
+      - name: yos
+        data_type: boolean
+        description: Tämä tieto päätellään koutassa ja toimitetaan siirtotiedostossa
+      - name: yps
+        data_type: boolean
+        description: Tämä tieto päätellään koutassa ja toimitetaan siirtotiedostossa
+      - name: lahdejarjestelma
+        data_type: text
+        description: Atarun Oidit ovat 35 merkkiä pitkiä
+      - name: paatelty_alkamiskausi
+        data_type: text
+      - name: paatelty_alkamisvuosi
+        data_type: int
+      - name: paatelty_alkamisajankohta
+        data_type: date
+      - name: paatelty_henkilokohtainen_suunnitelma
+        data_type: boolean
