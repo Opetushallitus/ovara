@@ -1,3 +1,5 @@
 target/
 dbt_packages/
 macros/
+logs/
+dbt_internal_packages/

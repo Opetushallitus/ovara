@@ -29,7 +29,7 @@ with raw as not materialized (
             ) as rn
         from {{ ref('dw_ataru_hakemus') }}
         {% if is_incremental() %}
-            where dw_metadata_dbt_copied_at > (select max(t.dw_metadata_dbt_copied_at) from {{ this }} as t)
+            where dw_metadata_dbt_copied_at > (select max(this.dw_metadata_dbt_copied_at) from {{ this }} as this)
         {% endif %}
     )
     where rn = 1

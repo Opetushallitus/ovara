@@ -19,11 +19,11 @@ raw as (
         menettamisenperuste,
         menettamisenpaivamaara,
         null::timestamptz as lahde_aikaleima
-    from {{ ref('int_sure_ensikertalainen') }} as a
+    from {{ ref('int_sure_ensikertalainen') }} as sure
     where
         exists (
             select 1 from haut
-            where a.haku_oid = haut.haku_oid
+            where sure.haku_oid = haut.haku_oid
         )
 
     union all
@@ -36,11 +36,11 @@ raw as (
         menettamisen_peruste,
         menettamisen_paivamaara,
         dw_metadata_source_timestamp_at as lahde_aikaleima
-    from {{ ref('int_supa_ensikertalainen') }} as a
+    from {{ ref('int_supa_ensikertalainen') }} as supa
     where
         not exists (
             select 1 from haut
-            where a.haku_oid = haut.haku_oid
+            where supa.haku_oid = haut.haku_oid
         )
 ),
 

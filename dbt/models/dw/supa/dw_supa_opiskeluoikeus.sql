@@ -16,7 +16,7 @@ with source as (
     from {{ ref('stg_supa_opiskeluoikeus') }}
     {% if is_incremental() %}
         where dw_metadata_stg_stored_at > coalesce(
-            (select max(t.dw_metadata_stg_stored_at) from {{ this }} as t), '1900-01-01'
+            (select max(this.dw_metadata_stg_stored_at) from {{ this }} as this), '1900-01-01'
         )
     {% endif %}
     order by henkilo_oid asc, aikaleima desc

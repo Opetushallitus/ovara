@@ -16,7 +16,7 @@ with raw as (
     select distinct on (lomake_id_versioid_id, muokattu) * from {{ ref('stg_ataru_lomake') }}
     {% if is_incremental() %}
         where dw_metadata_stg_stored_at > coalesce(
-            (select max(t.dw_metadata_stg_stored_at) from {{ this }} as t),
+            (select max(this.dw_metadata_stg_stored_at) from {{ this }} as this),
             '1900-01-01'
         )
     {% endif %}

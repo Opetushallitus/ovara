@@ -4,7 +4,7 @@
     )
 }}
 
-with source as (
+with supa as (
     select
         henkilo_oid,
         data
@@ -21,12 +21,12 @@ onr as (
 
 final as (
     select
-        b.master_oid,
-        a.henkilo_oid,
+        onr.master_oid,
+        supa.henkilo_oid,
         upper(yoop.obj -> 'yoTutkinto' ->> 'supaTila') = 'VALMIS' as on_ylioppilas,
         (yoop.obj -> 'yoTutkinto' ->> 'valmistumisPaiva')::date as valmistumis_paiva
-    from source as a
-    inner join onr as b on a.henkilo_oid = b.henkilo_oid
+    from supa
+    inner join onr on supa.henkilo_oid = onr.henkilo_oid
     cross join lateral (select jsonb_array_elements(data -> 'yoOpiskeluoikeudet')) as yoop (obj)
 )
 
