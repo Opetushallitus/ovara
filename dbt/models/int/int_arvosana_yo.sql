@@ -25,10 +25,10 @@ final as (
     select
         *,
         'sure' as lahde
-    from sure as b
+    from sure
     where not exists (
-        select 1 from supa as a
-        where a.henkilo_oid = b.henkilo_oid
+        select 1 from supa
+        where supa.henkilo_oid = sure.henkilo_oid
     )
 )
 

@@ -46,20 +46,20 @@ koulutus as (
 
 eqf as (
     select
-        r.ylakoodiuri as koulutus_koodi,
-        e.koodiarvo as eqf
-    from relaatio as r
-    inner join eqf_source as e
-        on r.alakoodiuri = e.koodiuri
+        rela.ylakoodiuri as koulutus_koodi,
+        eqfs.koodiarvo as eqf
+    from relaatio as rela
+    inner join eqf_source as eqfs
+        on rela.alakoodiuri = eqfs.koodiuri
 ),
 
 nqf as (
     select
-        r.ylakoodiuri as koulutus_koodi,
-        n.koodiarvo as nqf
-    from relaatio as r
-    inner join nqf_source as n
-        on r.alakoodiuri = n.koodiuri
+        rela.ylakoodiuri as koulutus_koodi,
+        nqfs.koodiarvo as nqf
+    from relaatio as rela
+    inner join nqf_source as nqfs
+        on rela.alakoodiuri = nqfs.koodiuri
 ),
 
 eqf_nqf as (
@@ -82,5 +82,3 @@ final as (
 )
 
 select * from final
---select * from final
-order by koulutus_oid

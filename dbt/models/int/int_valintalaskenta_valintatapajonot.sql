@@ -19,9 +19,9 @@ with tulos as (
 
 final as (
     select
-        a.valinnanvaihe_id,
-        a.haku_oid,
-        a.hakukohde_oid,
+        tulos.valinnanvaihe_id,
+        tulos.haku_oid,
+        tulos.hakukohde_oid,
         vajo.obj ->> 'nimi' as valintatapajono_nimi,
         vajo.obj ->> 'aktiivinen' as aktiivinen,
         (vajo.obj ->> 'lastModified')::date as muokattu,
@@ -36,7 +36,7 @@ final as (
         vajo.obj ->> 'kaikkiEhdonTayttavatHyvaksytaan' as kaikki_ehdon_tayttavat_hyvaksytaan,
         vajo.obj::jsonb as valintatapajonot,
         dw_metadata_dw_stored_at
-    from tulos as a
+    from tulos
     cross join lateral (select json_array_elements(valintatapajonot)) as vajo (obj)
 
 )

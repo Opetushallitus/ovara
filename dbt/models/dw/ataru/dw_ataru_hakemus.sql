@@ -14,7 +14,7 @@
 with raw as (
     select distinct on (oid, versio_id, muokattu) * from {{ ref('stg_ataru_hakemus') }}
     {% if is_incremental() %}
-        where dw_metadata_dbt_copied_at > (select max(t.dw_metadata_dbt_copied_at) from {{ this }} as t)
+        where dw_metadata_dbt_copied_at > (select max(this.dw_metadata_dbt_copied_at) from {{ this }} as this)
     {% endif %}
     order by oid asc, versio_id desc, muokattu desc, dw_metadata_dbt_copied_at desc
 )
