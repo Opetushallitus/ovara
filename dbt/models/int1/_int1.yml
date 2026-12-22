@@ -370,6 +370,11 @@ models:
       - name: valintatiedon_pvm
         data_type: date
         description: Valinnantilan viimeisin muutos
+      - name: poistettu_aikaleima
+        data_type: timestamp with time zone
+        description: >-
+          VTS:n poistohetki; asetettu vain poistetulla tuloksella. Rivi jää tauluun merkittynä,
+          ja käyttävät mallit suodattavat sen pois.
 
   - name: int_ataru_hakutoive
     description: Tämä taulu sisältää hakemuksen viimeisessä versiossa olevat hakukohteet järjestyksessä, ja näille on lisätty hakutoivenumero

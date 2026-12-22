@@ -18,6 +18,7 @@ raw as (
         data ->> 'ilmoittaja' as ilmoittaja,
         data ->> 'selite' as selite,
         (data ->> 'systemTime')::timestamptz as muokattu,
+        (data ->> 'deletedAt')::timestamptz as poistettu_aikaleima,
         {{ metadata_columns() }}
     from source
 ),

@@ -7,9 +7,15 @@
     )
 }}
 
-with raw as (
+with uusin as (
     select distinct on (ilmoittautuminen_id) * from {{ ref('dw_valintarekisteri_ilmoittautuminen') }}
     order by ilmoittautuminen_id asc, muokattu desc
+),
+
+raw as (
+    -- VTS:n poistama rivi on avaimen uusin versio; poisto ei saa tuoda vanhempaa versiota takaisin.
+    select * from uusin
+    where poistettu_aikaleima is null
 ),
 
 final as (
