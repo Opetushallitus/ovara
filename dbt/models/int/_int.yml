@@ -350,6 +350,7 @@ models:
         data_type: text
 
   - name: int_supa_tieto
+    description: Supan valintadatan avainArvot purettuna riveille, yksi rivi per hakemus ja avain. Hakemuksen uusi versio korvaa sen kaikki aiemmat rivit.
     columns:
       - name: hakemus_oid
         data_type: text
@@ -357,7 +358,8 @@ models:
         data_type: text
       - name: arvo
         data_type: jsonb
-      - name: dw_metadata_dw_stored_at
+      - name: dw_metadata_stg_stored_at
+        description: Hakemuksen int_supa_valintadata-rivin dw_metadata_stg_stored_at. Inkrementaalinen rajaus tehdään tällä, myös gen_supa_tieto-mallissa.
         data_type: timestamp with time zone
 
   - name: int_valintakoe_osallistuminen

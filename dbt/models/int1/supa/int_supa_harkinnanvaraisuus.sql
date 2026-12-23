@@ -2,9 +2,9 @@
     config(
         materialized = 'incremental',
         unique_key = 'hakemus_oid',
-        incremental_strategy = 'delete+insert',
+        incremental_strategy = 'distinct_delete+insert',
         indexes = [
-        {"columns": ["dw_metadata_dw_stored_at"]},
+        {"columns": ["dw_metadata_stg_stored_at"]},
         {"columns": ["hakemus_oid"]}
             ],
         post_hook = [
@@ -21,10 +21,12 @@
 with raw as (
     select * from {{ ref('dw_supa_harkinnanvaraisuus') }}
     {% if is_incremental() %}
-        where dw_metadata_dw_stored_at >= (
+        -- Supa lähettää tiedot päivittäin uudelleen, ja dw päivittää hakemuksen rivin paikallaan.
+        -- Päivityksessä vain dw_metadata_stg_stored_at muuttuu, joten rajaus tehdään sillä.
+        where dw_metadata_stg_stored_at > (
             select
                 coalesce(
-                    max(dw_metadata_dw_stored_at),
+                    max(dw_metadata_stg_stored_at),
                     '1900-01-01'
                 )
             from {{ this }}

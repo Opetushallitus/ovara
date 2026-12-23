@@ -5,7 +5,7 @@
         unique_key = 'hakemus_oid',
         indexes = [
         {"columns": ["hakemus_oid"]},
-        {"columns": ["dw_metadata_dw_stored_at"]},
+        {"columns": ["dw_metadata_stg_stored_at"]},
         {"columns": ["haku_oid"]}
         ],
         post_hook = [
@@ -22,10 +22,12 @@
 with raw as (
     select * from {{ ref('dw_supa_ensikertalainen') }}
     {% if is_incremental() %}
-        where dw_metadata_dw_stored_at >= (
+        -- Supa lähettää tiedot päivittäin uudelleen, ja dw päivittää hakemuksen rivin paikallaan.
+        -- Päivityksessä vain dw_metadata_stg_stored_at muuttuu, joten rajaus tehdään sillä.
+        where dw_metadata_stg_stored_at > (
             select
                 coalesce(
-                    max(dw_metadata_dw_stored_at),
+                    max(dw_metadata_stg_stored_at),
                     '1900-01-01'
                 )
             from {{ this }}
