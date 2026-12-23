@@ -1154,6 +1154,60 @@ models:
         data_type: text
       - name: lisatieto_nimi_en
         data_type: text
+  - name: gen_supa_suoritus_koski
+    columns:
+      - name: henkilo_oid
+        data_type: text
+      - name: opiskeluoikeus_entiteetin_tyyppi
+        data_type: text
+      - name: opiskeluoikeus_metadata
+        data_type: jsonb
+      - name: opiskeluoikeus_tunniste
+        data_type: uuid
+      - name: opiskeluoikeus_oid
+        data_type: text
+      - name: opiskeluoikeus_lisatiedot
+        data_type: jsonb
+      - name: opiskeluoikeus_tila
+        data_type: text
+      - name: opiskeluoikeus_jaksot
+        data_type: jsonb
+      - name: suoritus_entiteetin_tyyppi
+        data_type: text
+      - name: suoritus_tunniste
+        data_type: uuid
+      - name: suoritus_versio_tunniste
+        data_type: uuid
+      - name: suoritus_oppilaitos
+        data_type: jsonb
+      - name: suoritus_luokka
+        data_type: text
+      - name: suoritus_koski_tila
+        data_type: jsonb
+      - name: suoritus_supa_tila
+        data_type: text
+      - name: suoritus_kieli
+        data_type: text
+      - name: suoritus_koulusivistys_kieli
+        data_type: jsonb
+      - name: suoritus_yksilollistaminen
+        data_type: text
+      - name: suoritus_aloitus_paivamaara
+        data_type: date
+      - name: suoritus_vahvistus_paivamaara
+        data_type: date
+      - name: suoritus_aineet
+        data_type: jsonb
+      - name: suoritus_lahtokoulut
+        data_type: jsonb
+      - name: suoritus_syotetty
+        data_type: boolean
+      - name: suoritus_vuosiluokkiin_sitoutumaton_opetus
+        data_type: boolean
+      - name: suoritus_luokka_aste
+        data_type: text
+      - name: dw_metadata_stg_stored_at
+        data_type: timestamp with time zone
 
   - name: gen_hakutoive
     columns:
