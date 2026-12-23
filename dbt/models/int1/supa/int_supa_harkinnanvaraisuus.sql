@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         unique_key = 'hakemus_oid',
-        incremental_strategy = 'delete+insert',
+        incremental_strategy = 'distinct_delete+insert',
         indexes = [
         {"columns": ["dw_metadata_stg_stored_at"]},
         {"columns": ["hakemus_oid"]}

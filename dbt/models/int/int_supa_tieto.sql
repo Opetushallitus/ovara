@@ -1,15 +1,14 @@
 {{
   config(
     materialized = 'incremental',
-    incremental_strategy= 'delete+insert',
+    incremental_strategy= 'distinct_delete+insert',
     unique_key = 'hakemus_oid',
     unlogged=true,
     indexes = [
         {'columns':['hakemus_oid']},
         {'columns':['dw_metadata_stg_stored_at']}
     ],
-    pre_hook = "set enable_seqscan = off;",
-    post_hook = "set enable_seqscan = on;"
+    pre_hook = "set local enable_seqscan = off;"
     )
 }}
 -- Hakemuksen uusi versio korvaa kaikki sen aiemmat rivit (unique_key = hakemus_oid).
