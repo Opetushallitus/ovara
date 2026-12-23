@@ -13,13 +13,6 @@
         incremental_strategy = 'merge',
         on_schema_change = 'append_new_columns',
         unique_key = key_columns_list,
-        merge_exclude_columns = [
-            'dw_metadata_dbt_copied_at',
-            'dw_metadata_file_row_number',
-            'dw_metadata_filename',
-            'dw_metadata_source_timestamp_at',
-            'dw_metadata_dw_stored_at'
-            ],
         indexes = [
             {'columns': key_columns_list},
             {'columns': ['dw_metadata_stg_stored_at']}
