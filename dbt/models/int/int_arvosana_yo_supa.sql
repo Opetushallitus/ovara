@@ -45,16 +45,16 @@ paras_arvosana as (
         onr.master_oid,
         rivi.aine,
         coalesce(
-            j.a[min(array_position(j.a, rivi.arvosana))],
+            jarj.a[min(array_position(jarj.a, rivi.arvosana))],
             max(rivi.arvosana)
         ) as arvosana
     from arvosana_rows as rivi
     inner join onr on rivi.henkilo_oid = onr.henkilo_oid
-    cross join jarjestys as j
+    cross join jarjestys as jarj
     group by
         onr.master_oid,
         rivi.aine,
-        j.a
+        jarj.a
 ),
 
 arvosanat_master as (
