@@ -29,35 +29,31 @@ suoritus as (
     where not poistettu
 ),
 
-jarjestys as (
-    select array['L', 'E', 'M', 'C', 'B', 'A', 'I+', 'I', 'I-', 'I=']::text[] as a
-),
-
--- Valitse aineen paras arvosana master-henkilön ja kaikkien aliasten arvosanoista.
-paras_arvosana as (
+arvosanat as (
     select
-        onr.master_oid,
-        rivi.yo_aine as aine,
-        coalesce(
-            jarj.a[min(array_position(jarj.a, rivi.arvosana))],
-            max(rivi.arvosana)
-        ) as arvosana
+        suor.henkilo_oid,
+        rivi.arvosanat
     from suoritus as suor
-    inner join arvosana as rivi on suor.resourceid = rivi.suoritus
-    inner join onr on suor.henkilo_oid = onr.henkilo_oid
-    cross join jarjestys as jarj
+    inner join (
+        select
+            suoritus,
+            jsonb_object_agg(yo_aine, arvosana) as arvosanat
+        from arvosana
+        group by suoritus
+    ) as rivi on suor.resourceid = rivi.suoritus
     group by
-        onr.master_oid,
-        rivi.yo_aine,
-        jarj.a
+        suor.henkilo_oid,
+        rivi.arvosanat
 ),
 
 arvosanat_master as (
     select
-        master_oid,
-        jsonb_object_agg(aine, arvosana) as arvosanat
-    from paras_arvosana
-    group by master_oid
+        onr1.master_oid,
+        jsonb_object_agg(e.key, e.value) as arvosanat
+    from arvosanat as arsa
+    inner join onr as onr1 on arsa.henkilo_oid = onr1.henkilo_oid
+    cross join lateral jsonb_each(arsa.arvosanat::jsonb) as e (key, value)
+    group by onr1.master_oid
 ),
 
 final as (

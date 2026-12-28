@@ -29,6 +29,3 @@ target
 
 # pnpm
 pnpm-debug.log*
-
-ovara-env
-.vscode
